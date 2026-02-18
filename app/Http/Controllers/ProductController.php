@@ -68,10 +68,7 @@ class ProductController extends Controller
 
     public function search(Request $request)
     {
-        $data = [
-            'productname' => $request->productname
-            ];
-        $product = products::where('productname', 'like', '%' . $data['productname'] . '%')->get();
+        $product = products::where('productname', 'like', '%' . $request->productname . '%')->get();
  
         return view('products.index', ['data' => $product]);
     }

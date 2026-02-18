@@ -31,7 +31,7 @@ Route::middleware('auth')->group(function () {
         Route::get('edit/{id}', 'edit')->name('products.edit');
         Route::post('edit/{id}', 'update')->name('products.update');
         Route::get('delete/{id}', 'delete')->name('products.delete');
-        Route::post('', 'search')->name('products.search');
+        Route::post('search', 'search')->name('products.search');
     });
  
     Route::controller(CategoryController::class)->prefix('category')->group(function () {
